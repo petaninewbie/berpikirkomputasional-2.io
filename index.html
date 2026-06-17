@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Ajar Berpikir Komputasional SMK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-light: #f0f9ff;
+            --sky-blue: #38bdf8;
+            --sky-dark: #0284c7;
+            /* Latar belakang biru langit terang */
+            --bg-gradient: linear-gradient(135deg, #e0f2fe, #bae6fd, #7dd3fc);
+            
+            /* Efek kaca (Glassmorphism) untuk Light Mode */
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --glass-focus: rgba(255, 255, 255, 0.9);
+            
+            /* WARNA TEKS GELAP AGAR SANGAT TERBACA */
+            --text-heading: #0c4a6e; /* Biru Dongker Gelap untuk Judul */
+            --text-main: #0f172a;    /* Abu kehitaman untuk teks utama */
+            --text-muted: #334155;   /* Abu gelap untuk teks sekunder */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(2, 132, 199, 0.15);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid rgba(12, 74, 110, 0.1);
+            padding-bottom: 25px;
+        }
+
+        header .badge {
+            background: #bae6fd;
+            border: 1px solid var(--sky-dark);
+            color: var(--text-heading);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-heading);
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* Navigation Grid */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 14px 10px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            border-color: var(--sky-blue);
+            color: var(--text-heading);
+        }
+
+        .tab-btn.active {
+            background: var(--sky-light);
+            border: 2px solid var(--sky-dark);
+            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+            color: var(--text-heading);
+        }
+
+        /* Content Sections */
+        .content-panel {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.section-title {
+            font-size: 1.6rem;
+            color: var(--text-heading);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid var(--sky-dark);
+            padding-left: 12px;
+            font-weight: 800;
+        }
+
+        /* Pilar Cards */
+        .pilar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .pilar-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .pilar-card:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: var(--sky-blue);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.15);
+        }
+
+        .pilar-card h3 {
+            color: var(--text-heading);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 800;
+        }
+
+        .pilar-card h3::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--sky-dark);
+            border-radius: 50%;
+        }
+
+        .pilar-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* Callout Box */
+        .callout-box {
+            background: #e0f2fe;
+            border: 2px solid #bae6fd;
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-top: 25px;
+        }
+
+        .callout-box h4 {
+            color: var(--text-heading);
+            margin-bottom: 12px;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .callout-box ul {
+            list-style-type: none;
+        }
+
+        .callout-box li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .callout-box li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--sky-dark);
+            font-weight: 900;
+        }
+
+        /* Generic Accordion Styling */
+        .accordion-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .accordion-item {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header {
+            padding: 18px 24px;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-heading);
+        }
+
+        .accordion-header:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .accordion-header .tag {
+            font-size: 0.8rem;
+            background: var(--sky-light);
+            border: 1px solid var(--sky-blue);
+            padding: 4px 10px;
+            border-radius: 8px;
+            color: var(--text-heading);
+            font-weight: 800;
+        }
+
+        .accordion-body {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(248, 250, 252, 0.9);
+        }
+
+        .accordion-item.open {
+            border: 2px solid var(--sky-dark);
+            box-shadow: 0 10px 25px rgba(2, 132, 199, 0.1);
+        }
+
+        .accordion-item.open .accordion-body {
+            padding: 20px 24px;
+            max-height: 1200px; /* Cukup tinggi untuk konten timeline */
+        }
+
+        /* Problem Statement (Tab 2) */
+        .problem-statement {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* CT Breakdown Grid (Tab 2) */
+        .ct-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .ct-subitem {
+            background: #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            border: 1px solid #e2e8f0;
+            color: var(--text-main);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .ct-subitem strong {
+            color: var(--sky-dark);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        /* Framework Steps / Timeline (Tab 3) */
+        .step-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            padding-left: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .step-timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 10px;
+            bottom: 10px;
+            width: 3px;
+            background: var(--sky-blue);
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .step-item::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--sky-dark);
+            border: 3px solid #f0f9ff;
+            box-shadow: 0 0 0 2px var(--sky-blue);
+        }
+
+        .step-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: var(--text-heading);
+            font-weight: 800;
+        }
+
+        .step-item p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* Industrial Case */
+        .factory-case {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--sky-blue);
+            border-radius: 18px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.1);
+        }
+        .factory-case h3 {
+            margin-bottom: 12px;
+            color: var(--text-heading);
+            font-weight: 800;
+        }
+        .factory-case p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        /* Interactive Rubric Table */
+        .table-responsive {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1px solid var(--sky-blue);
+            background: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: var(--sky-light);
+            color: var(--text-heading);
+            padding: 18px;
+            font-weight: 800;
+            border-bottom: 2px solid var(--sky-blue);
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.6;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .badge-score {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+        .bg-mahir { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+        .bg-cakap { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+        .bg-bimbingan { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+        /* Reflection Cards */
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .reflect-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .reflect-card h4 {
+            color: var(--text-heading);
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            border-bottom: 2px solid var(--sky-light);
+            padding-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .reflect-card p {
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 2px solid rgba(12, 74, 110, 0.1);
+            font-size: 0.9rem;
+            color: var(--text-heading);
+            font-weight: 700;
+        }
+
+        footer p { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Mata Pelajaran: Kecerdasan Artifisial dan Koding</span>
+        <h1>Materi Ajar Berpikir Komputasional</h1>
+        <p>Pendekatan pemecahan masalah (Computational Thinking) yang disesuaikan khusus untuk 8 bidang keahlian dan jurusan produktif SMK.</p>
+    </header>
+
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('pilar-section')">1. Empat Pilar UTAMA</button>
+        <button class="tab-btn" onclick="switchTab('jurusan-section')">2. Penerapan Jurusan</button>
+        <button class="tab-btn" onclick="switchTab('alur-section')">3. Alur Praktik Mandiri</button>
+        <button class="tab-btn" onclick="switchTab('rubrik-section')">4. Rubrik Penilaian</button>
+        <button class="tab-btn" onclick="switchTab('refleksi-section')">5. Refleksi Mandiri</button>
+    </nav>
+
+    <section id="pilar-section" class="content-panel active">
+        <h2 class="section-title">4 Pilar Berpikir Komputasional</h2>
+        <div class="pilar-grid">
+            <div class="pilar-card">
+                <h3>Dekomposisi</h3>
+                <p>Memecah masalah sistem yang kompleks atau besar menjadi bagian-bagian komponen kecil yang terstruktur dan mudah dikelola.</p>
+            </div>
+            <div class="pilar-card">
+                <h3>Pengenalan Pola</h3>
+                <p>Mengidentifikasi kesamaan, tren, atau karakteristik berulang dari masalah sejenis untuk menentukan solusi standar.</p>
+            </div>
+            <div class="pilar-card">
+                <h3>Abstraksi</h3>
+                <p>Menyeleksi informasi penting dengan mengabaikan detail-detail tidak relevan yang bisa mengacaukan pemecahan masalah utama.</p>
+            </div>
+            <div class="pilar-card">
+                <h3>Algoritma</h3>
+                <p>Menyusun rangkaian instruksi langkah demi langkah secara logis dan runtut untuk menyelesaikan masalah dengan presisi.</p>
+            </div>
+        </div>
+
+        <div class="callout-box">
+            <h4>Mengapa SMK Perlu Berpikir Komputasional?</h4>
+            <ul>
+                <li><strong>Kebutuhan Industri Modern:</strong> Dunia industri saat ini tidak hanya membutuhkan keterampilan fisik (manual labor), melainkan kecakapan analitis yang tajam untuk mengoperasikan sistem terotomasi.</li>
+                <li><strong>Efisiensi Kerja:</strong> Mengurangi kesalahan instalasi atau perbaikan dengan langkah diagnostik sistematis.</li>
+                <li><strong>Kesiapan Koding:</strong> Pondasi dasar sebelum menulis baris perintah pada modul PLC, mikrokontroler, atau sistem AI.</li>
+                <li><strong>Kemampuan Troubleshoot:</strong> Mampu menelusuri kerusakan rumit secara cepat di bengkel industri.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="jurusan-section" class="content-panel">
+        <h2 class="section-title">Relevansi CT di Era Industri 4.0 (Penerapan Jurusan)</h2>
+        <p style="margin-bottom: 20px; color: var(--text-muted); font-weight:600;">Klik pada nama jurusan produktif di bawah ini untuk melihat rincian pemecahan kasus secara lengkap:</p>
+        
+        <div class="accordion-container">
+            
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1. Teknik Kendaraan Ringan (TKR)</span>
+                    <span class="tag">Otomotif</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Mendiagnosis mobil EFI (Electronic Fuel Injection) yang mogok atau pincang.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Memisahkan jalur udara, suplai bahan bakar, dan sistem pengapian.</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Membaca kedipan MIL (Malfunction Indicator Light) atau kode scanner OBD-II.</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan kondisi fisik interior/body mobil, fokus pada data sensor.</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Alur troubleshooting manual sesuai Standard Operating Procedure (SOP).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2. Teknik Permesinan (TP)</span>
+                    <span class="tag">Permesinan</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Membuat kode pemrograman G-Code CNC untuk memotong poros bertingkat.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Membagi gambar kerja menjadi sumbu X (diameter) dan sumbu Z (panjang).</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Mengidentifikasi bentuk silindris, ulir, atau fillet yang berulang.</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan warna material mentah, focus pada batas koordinat toleransi milimeter.</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Penyusunan blok instruksi gerakan sayat kasar (roughing) hingga halus (finishing).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>3. Teknik Audio Video (TAV)</span>
+                    <span class="tag">Audio Video</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Mengatasi suara dengung (humming) pada kit Amplifier 150 Watt.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Membagi modul (Power Supply, Tone Control, Pre-Amp, Power Amp).</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Menemukan frekuensi dengung 50Hz yang biasanya terkait ground loop kelistrikan.</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan bentuk estetika boks luar, fokus pada diagram skematik grounding PCB.</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Menelusuri titik ukur tegangan (point testing) dari trafo hingga output transistor final.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>4. Desain Teknik & Furnitur (DTF)</span>
+                    <span class="tag">Furnitur</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Mengoptimasi pola potong multipleks untuk pembuatan lemari minimalis.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Memilah bagian lemari (papan samping, ambalan rahasia, pintu, sekat tengah).</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Mengelompokkan ukuran papan yang berdimensi sama agar dipotong bersama.</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan jenis finishing cat/HPL saat merancang ukuran konstruksi mentah.</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Menyusun nesting layout potong lembaran kayu agar sisa material (waste) di bawah 5%.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>5. Teknik Pengelasan Listrik (TPL)</span>
+                    <span class="tag">Pengelasan</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Membuat WPS (Welding Procedure Specification) las pipa tekanan tinggi.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Memisahkan parameter las (arus amper, jenis elektroda, sudut bevel pipa).</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Memilih arus listrik yang tepat berdasarkan ketebalan logam uji (standar AWS).</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan karat tipis luar pipa pasca-beveling, fokus pada penetrasi akar las.</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Langkah mengelas (Root pass, Hot pass, Filling, Capping) yang teratur dan presisi.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>6. Konstruksi & Perawatan Gedung (TKPG)</span>
+                    <span class="tag">Konstruksi</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Menjadwalkan pengecoran struktur lantai dua gedung sekolah.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Membagi kerja (pemasangan scaffolding, bekisting, pembesian, penuangan ready mix).</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Memperkirakan waktu curing beton berdasarkan fluktuasi cuaca lokal harian.</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan pekerjaan non-struktural (pintu, kusen, plesteran) saat proses cor utama.</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Penentuan lintasan kritis (Critical Path) urutan pekerjaan agar beton tidak retak dingin.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>7. Teknik Elektronika Industri (TEI)</span>
+                    <span class="tag">Otomasi</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Pembuatan logika ladder diagram PLC untuk pemilah barang otomatis.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Mengelompokkan sensor deteksi, motor konveyor, silinder pneumatik pendorong.</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Mengidentifikasi tinggi/berat barang yang melintas berdasarkan trigger waktu sensor.</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan warna/merek kemasan, fokus pada sinyal biner sensor (0 atau 1).</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Struktur logika IF-THEN (Jika sensor mendeteksi tinggi > 10cm, aktifkan silinder A).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>8. Teknik Instalasi Tenaga Listrik (TITL)</span>
+                    <span class="tag">Kelistrikan</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="problem-statement">
+                        <strong>Masalah Praktis:</strong> Merakit Panel Hubung Bagi (PHB) 3 fasa instalasi gedung bertingkat.
+                    </div>
+                    <div class="ct-breakdown">
+                        <div class="ct-subitem"><strong>Dekomposisi:</strong> Memisahkan beban listrik (AC, Lampu Penerangan, Stop Kontak) per lantai.</div>
+                        <div class="ct-subitem"><strong>Pengenalan Pola:</strong> Menghitung puncak arus guna menyeimbangkan beban fasa R, S, dan T.</div>
+                        <div class="ct-subitem"><strong>Abstraksi:</strong> Mengabaikan warna kabel interior dalam pipa conduit, fokus pada koneksi rel tembaga utama.</div>
+                        <div class="ct-subitem"><strong>Algoritma:</strong> Skema pengerjaan interlock kontaktor magnetik pengaman kelistrikan secara berurutan.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="alur-section" class="content-panel">
+        <h2 class="section-title">Alur Praktik Mandiri per Jurusan</h2>
+        <p style="margin-bottom: 25px; color: var(--text-muted); font-weight:600;">Pilih jurusan untuk melihat rincian langkah kerja terstruktur (Observasi, Dekonstruksi, Desain Solusi, Uji Coba) di bengkel kerja:</p>
+        
+        <div class="accordion-container">
+            
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>1. Teknik Kendaraan Ringan (TKR)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Mengamati gejala mobil EFI (mesin pincang, suara kasar) dan membaca kode kedipan lampu MIL di dashboard.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Memisahkan pemeriksaan menjadi 3 subsistem utama: Sistem Pengapian (Busi/Koil), Bahan Bakar (Injektor/Pompa), dan Udara (Filter/Sensor O2).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Membuat flowchart troubleshooting yang dimulai dari pengecekan termudah (baca scanner OBD-II) hingga yang paling kompleks (cek kompresi mesin).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Mengeksekusi pengecekan sesuai flowchart, menemukan komponen rusak, mengganti komponen, menghapus kode error, dan melakukan test drive.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>2. Teknik Permesinan (TP)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Membaca blueprint gambar kerja poros bertingkat dan mengidentifikasi toleransi ketat (milimeter).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Memecah urutan kerja mesin CNC menjadi proses Facing, Roughing bertingkat, dan Finishing.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Menulis blok instruksi G-Code secara berurutan (misal: siklus G71 untuk sayat kasar, dilanjutkan G70 untuk sayat halus).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Melakukan simulasi dry-run (mesin jalan tanpa material) di software, mengeksekusi pemotongan pada material asli, dan mengevaluasi presisi ukuran menggunakan jangka sorong.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>3. Teknik Audio Video (TAV)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Menyalakan amplifier tanpa input suara dan mendengarkan/merasakan frekuensi dengung liar (humming 50Hz) di speaker.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Mengisolasi sistem menjadi blok Transformator (PSU), Tone Control, dan Power Amplifier untuk mempersempit area kerusakan.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Merancang langkah signal tracing menggunakan multitester atau osiloskop, serta memetakan ulang jalur grounding (titik nol) pada skematik PCB.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Menyolder ulang jalur ground loop atau mengganti elco yang kering, menghidupkan unit kembali, dan memastikan audio jernih tanpa dengung.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>4. Desain Teknik & Furnitur (DTF)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Menganalisis Bill of Materials (kebutuhan potongan papan lemari) dan ukuran tripleks standar yang tersedia di bengkel.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Mengelompokkan komponen lemari berdasarkan dimensi ukuran panjang dan lebar yang sama/identik.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Membuat algoritma letak potong (nesting layout) di atas kertas/aplikasi CAD agar lembaran kayu tidak banyak terbuang.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Melakukan pemotongan di panel saw berdasarkan layout, memastikan sisa material (limbah) berada di bawah target 5%, lalu merakit panel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>5. Teknik Pengelasan Listrik (TPL)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Memeriksa spesifikasi pipa tekanan tinggi, jenis material, ketebalan, dan standar posisi las (6G).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Membagi prosedur pengelasan menjadi tahapan: Beveling (persiapan sudut), Root pass (akar), Hot pass, Filling, dan Capping.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Menentukan Welding Procedure Specification (WPS), meliputi besaran Ampere, sudut torch, dan jenis elektroda di setiap tahapnya.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Mengeksekusi pengelasan sesuai WPS, membersihkan slag (terak), dan melakukan pengecekan cacat las secara visual (Visual Test).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>6. Konstruksi & Perawatan Gedung (TKPG)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Mengumpulkan data luas area lantai yang akan dicor, kondisi cuaca hari ini, dan jumlah pekerja borongan.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Memecah proyek menjadi sub-pekerjaan: Pasang perancah (scaffolding), bekisting kayu, anyaman pembesian, penuangan ready mix, dan curing (perawatan).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Merancang bagan Critical Path Method (CPM) / Jadwal Gantt agar pekerjaan tukang besi dan tukang kayu tidak tumpang tindih secara waktu.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Menjalankan proyek sesuai jadwal, mengawasi penuangan beton agar tidak cold joint (retak karena jeda waktu penuangan), dan mengevaluasi efisiensi waktu kerja.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>7. Teknik Elektronika Industri (TEI)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Mengamati sistem kerja mekanik konveyor prototipe dan posisi sensor optik/berat di pabrik mini.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Mengidentifikasi secara spesifik mana yang bertindak sebagai Input (Sensor keberadaan benda) dan mana yang sebagai Output (Motor konveyor, silinder pneumatik pendorong).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Merancang bagan logika/algoritma instruksi: "JIKA sensor 1 aktif (tinggi sesuai) MAKA nyalakan pneumatik A untuk membuang barang ke keranjang reject".</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Menerjemahkan logika ke dalam program Ladder Diagram, mengunggah ke modul PLC, menguji coba benda lewat konveyor, dan mengkalibrasi respons waktu motor (delay).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>8. Teknik Instalasi Tenaga Listrik (TITL)</span>
+                </div>
+                <div class="accordion-body">
+                    <div class="step-timeline">
+                        <div class="step-item">
+                            <h3>Tahap 1 - Observasi</h3>
+                            <p>Menghitung daftar beban listrik (AC, lampu besar, dinamo mesin) di seluruh area lantai pabrik/bengkel.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 2 - Dekonstruksi</h3>
+                            <p>Mengklasifikasikan beban berat dan beban ringan untuk didistribusikan ke dalam Fasa R, Fasa S, dan Fasa T.</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 3 - Desain Solusi</h3>
+                            <p>Menuliskan algoritma Load Balancing pada skema Single Line Diagram agar total tarikan Ampere pada fasa R, S, dan T seimbang (mencegah MCB 3 Fasa trip).</p>
+                        </div>
+                        <div class="step-item">
+                            <h3>Tahap 4 - Uji Coba & Refleksi</h3>
+                            <p>Merakit rel tembaga busbar di Panel Hubung Bagi (PHB) sesuai skema, menguji tahanan isolasi dengan Megger, memberikan tegangan, dan memvalidasi arus dengan Tang Ampere.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="rubrik-section" class="content-panel">
+        <h2 class="section-title">Rubrik Penilaian Berbasis Proses</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pilar CT</th>
+                        <th>Mahir (Skor 4)</th>
+                        <th>Cakap (Skor 3)</th>
+                        <th>Perlu Bimbingan (Skor 1-2)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Dekomposisi</strong></td>
+                        <td>Mampu memecah sistem teknis hingga unit terkecil dan melokalisir sumber masalah utama dengan cepat.<br><span class="badge-score bg-mahir">Skor 4</span></td>
+                        <td>Mampu membagi masalah menjadi 2-3 sub-bagian yang cukup terstruktur.<br><span class="badge-score bg-cakap">Skor 3</span></td>
+                        <td>Masih bingung membedakan komponen utama dan tambahan dari suatu kerusakan sistem di bengkel.<br><span class="badge-score bg-bimbingan">Skor 1-2</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pengenalan Pola</strong></td>
+                        <td>Sangat jeli melihat tren berulang atau kode kerusakan berdasar referensi manual book / spesifikasi pabrik.<br><span class="badge-score bg-mahir">Skor 4</span></td>
+                        <td>Dapat menemukan pola kerusakan umum dengan bantuan minimal dari instruktur/guru.<br><span class="badge-score bg-cakap">Skor 3</span></td>
+                        <td>Gagal mengidentifikasi kesamaan masalah, sehingga mencoba memecahkan masalah secara acak (trial-error).<br><span class="badge-score bg-bimbingan">Skor 1-2</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Abstraksi</strong></td>
+                        <td>Tepat memilih data sensor/parameter yang penting, mengesampingkan variabel sekunder dengan efisien.<br><span class="badge-score bg-mahir">Skor 4</span></td>
+                        <td>Dapat memisahkan masalah kelistrikan dari mekanikal, meski terkadang masih bias dalam analisis data.<br><span class="badge-score bg-cakap">Skor 3</span></td>
+                        <td>Sering terkecoh oleh detail kosmetik atau gejala luar yang tidak ada hubungannya dengan inti kerusakan utama.<br><span class="badge-score bg-bimbingan">Skor 1-2</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Algoritma</strong></td>
+                        <td>Menyusun SOP troubleshooting atau alur koding yang logis, hemat langkah, aman (K3), dan mudah dipahami orang lain.<br><span class="badge-score bg-mahir">Skor 4</span></td>
+                        <td>Langkah penyelesaian berurutan, namun ada 1-2 alur pengerjaan yang kurang efisien atau tidak rapi.<br><span class="badge-score bg-cakap">Skor 3</span></td>
+                        <td>Langkah kerja acak-acakan, mengabaikan prosedur keselamatan (K3), atau tidak memiliki alur diagnosis terarah.<br><span class="badge-score bg-bimbingan">Skor 1-2</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="refleksi-section" class="content-panel">
+        <h2 class="section-title">Lembar Refleksi Mandiri Siswa</h2>
+        <p style="margin-bottom: 25px; color: var(--text-muted); font-weight:600;">Gunakan pertanyaan evaluasi diri di bawah ini sebagai panduan penilaian kualitatif pasca-praktik kerja bengkel:</p>
+        
+        <div class="reflection-grid">
+            <div class="reflect-card">
+                <h4>Dekomposisi: Menilai Cara Memecah Masalah</h4>
+                <p>"Ketika saya melihat mesin atau rangkaian panel mati total, apakah saya langsung mengganti suku cadang secara acak, ataukah saya membagi sirkuit tersebut ke dalam sub-sistem terkecil untuk menguji tegangannya satu per satu?"</p>
+            </div>
+            <div class="reflect-card">
+                <h4>Pengenalan Pola: Belajar dari Riwayat</h4>
+                <p>"Apakah gejala kerusakan yang saya hadapi hari ini memiliki kesamaan dengan kasus minggu lalu? Apa yang bisa saya pelajari dari pola perilaku arus, gesekan mekanis, atau suara bising mesin tersebut?"</p>
+            </div>
+            <div class="reflect-card">
+                <h4>Abstraksi: Fokus pada Variabel Kunci</h4>
+                <p>"Saat membaca manual kerja produk atau blueprint, apakah saya berhasil menyaring data krusial seperti ukuran toleransi milimeter atau voltase input, dan mengabaikan bagian kosmetik yang tidak berpengaruh pada fungsi?"</p>
+            </div>
+            <div class="reflect-card">
+                <h4>Algoritma: Efisiensi Pengerjaan</h4>
+                <p>"Sudahkah saya merancang langkah kerja penanganan di bengkel dengan memperhatikan aspek keselamatan kerja (K3) dan kecepatan waktu? Apakah urutan pengerjaan saya sudah teratur atau masih tumpang tindih?"</p>
+            </div>
+        </div>
+
+        <div class="factory-case" style="border-color: var(--sky-dark); margin-top: 30px; text-align: center; background: #e0f2fe;">
+            <h3 style="color: var(--text-heading);">Ada Pertanyaan?</h3>
+            <p style="margin-bottom: 12px; font-weight: 700; color: var(--text-main);">Mari diskusikan integrasi Berpikir Komputasional pada modul praktik produktif di jurusan Anda masing-masing agar pembelajaran menjadi lebih bermakna!</p>
+            <p style="font-weight: 800; color: var(--text-heading);">Tim Kurikulum Merdeka SMK | kurikulum@smk-hebat.sch.id</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Platform Digital Materi SMK Hebat. Semua Hak Cipta Dilindungi.</p>
+        <p>Dikembangkan secara presisi berdasarkan dokumen resmi Kurikulum Merdeka SMK.</p>
+    </footer>
+</div>
+
+<script>
+    // Tab Switching Functionality
+    function switchTab(tabId) {
+        // Hide all panels
+        const panels = document.querySelectorAll('.content-panel');
+        panels.forEach(panel => panel.classList.remove('active'));
+        
+        // Deactivate all buttons
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected panel
+        document.getElementById(tabId).classList.add('active');
+        
+        // Activate current triggered button
+        const clickedBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(tabId));
+        if(clickedBtn) clickedBtn.classList.add('active');
+    }
+
+    // Generic Accordion Control for both Tab 2 and Tab 3
+    function toggleAccordion(headerElement) {
+        const item = headerElement.parentElement;
+        const container = item.closest('.accordion-container');
+        const isOpen = item.classList.contains('open');
+        
+        // Close other open items within the SAME container to keep UI clean
+        const allItems = container.querySelectorAll('.accordion-item');
+        allItems.forEach(i => i.classList.remove('open'));
+        
+        // If it wasn't open, open it now
+        if (!isOpen) {
+            item.classList.add('open');
+        }
+    }
+</script>
+</body>
+</html>
